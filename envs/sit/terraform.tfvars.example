@@ -1,0 +1,43 @@
+aws_region                 = "eu-west-1"
+name                       = "platform"
+environment                = "sit"
+vpc_id                     = "vpc-xxxxxxxx"
+subnet_ids                 = ["subnet-aaaaaaa", "subnet-bbbbbbb", "subnet-ccccccc"]
+allowed_cidr_blocks        = []
+allowed_security_group_ids = ["sg-xxxxxxxx"]
+engine_version             = "15.4"
+parameter_group_family     = "aurora-postgresql15"
+database_name              = "appdb"
+master_username            = "dbadmin"
+instance_class             = "db.r6g.large"
+instance_count             = 1
+backup_retention_period    = 7
+preferred_backup_window    = "03:00-04:00"
+preferred_maintenance_window = "sun:04:00-sun:05:00"
+deletion_protection        = true
+skip_final_snapshot        = false
+storage_encrypted          = true
+kms_key_id                 = null
+apply_immediately          = false
+performance_insights_enabled = true
+performance_insights_kms_key_id = null
+monitoring_interval        = 60
+create_monitoring_role     = true
+monitoring_role_arn        = null
+
+db_connect_roles = {
+  "app-sit-role"     = "app_user"
+  "reporting-sit-role" = "readonly_user"
+}
+
+cluster_parameters = {
+  rds.force_ssl = "1"
+}
+
+instance_parameters = {}
+
+tags = {
+  Application = "platform"
+  Owner       = "platform-team"
+  CostCenter  = "12345"
+}
